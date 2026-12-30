@@ -1,0 +1,16 @@
+
+# Use a supported Alpine Linux version
+FROM alpine:3.25
+
+# Update installed packages and install curl
+RUN apk update && apk upgrade --no-cache \
+    && apk add --no-cache curl \
+    && rm -rf /var/cache/apk/*
+
+# Create an unprivileged application user
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+# Run the application without root privileges
+USER appuser
+
+CMD ["sh", "-c", "sleep 3600"]
