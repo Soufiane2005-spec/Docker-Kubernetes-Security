@@ -1,0 +1,4 @@
+services:
+  backend:
+    image: securestories-backend:hardened
+    pull_policy: never

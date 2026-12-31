@@ -1,0 +1,7 @@
+﻿NAME 	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART      	APP VERSION
+falco	falco    	2       	2026-12-31 02:19:34.8877281 +0000 UTC	deployed	falco-9.2.2	0.45.2     
+NAME              READY   STATUS    RESTARTS   AGE
+pod/falco-q472z   2/2     Running   0          13m
+
+NAME                   DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+daemonset.apps/falco   1         1         1       1            1           <none>          21m
