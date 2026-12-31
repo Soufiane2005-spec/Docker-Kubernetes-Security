@@ -1,0 +1,20 @@
+﻿NAME                              READY   STATUS      RESTARTS   AGE
+pod/backend-7896cd6444-pd94c      1/1     Running     0          17m
+pod/frontend-66869bb9c6-vhnmv     1/1     Running     0          16m
+pod/postgres-0                    1/1     Running     0          11m
+pod/securestories-migrate-pmnxp   0/1     Completed   0          18m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           17m
+deployment.apps/frontend   1/1     1            1           16m
+
+NAME                        READY   AGE
+statefulset.apps/postgres   1/1     18m
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/backend    ClusterIP   10.99.137.159   <none>        5000/TCP   17m
+service/frontend   ClusterIP   10.111.230.17   <none>        80/TCP     16m
+service/postgres   ClusterIP   None            <none>        5432/TCP   18m
+
+NAME                                             STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-data-postgres-0   Bound    pvc-cee98d2a-5cd3-497e-b8a5-baa99a9548d9   2Gi        RWO            standard       <unset>                 18m

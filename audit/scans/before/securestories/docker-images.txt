@@ -1,0 +1,12 @@
+﻿IMAGE                                                                                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+gcr.io/k8s-minikube/kicbase:v0.0.51                                                                   146cd636030e       1.89GB          532MB        
+gcr.io/k8s-minikube/kicbase@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24   4a1c825b6147       1.89GB          532MB   U    
+image-pki:latest                                                                                      30b1b80d46c1        533MB          132MB        
+jenkins/jenkins:lts-jdk21                                                                             161ec15b027e        722MB          247MB   U    
+postgres:16-alpine                                                                                    e7642ac3e515        435MB          120MB   U    
+securestories-backend:baseline                                                                        b52649b8ade5        220MB         54.1MB   U    
+securestories-frontend:baseline                                                                       c5c68804d9fe        103MB         29.3MB   U    
+smartcampus-ansible-node:1.0                                                                          d54cedaa6e10        329MB         80.4MB        
+smartcampus-backend:baseline                                                                          339270a4275b        300MB         71.5MB        
+smartcampus-frontend:baseline                                                                         b20adb3d2e0d        103MB         29.1MB        
+smartcampus-migrations:baseline                                                                       db60d2f0b51f        601MB          168MB        
