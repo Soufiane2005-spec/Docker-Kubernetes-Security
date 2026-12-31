@@ -1,0 +1,25 @@
+driver:
+  kind: modern_ebpf
+
+tty: true
+
+falco:
+  json_output: true
+  json_include_output_property: true
+
+customRules:
+  securestories-rules.yaml: |-
+    - rule: SecureStories Noninteractive Shell
+      desc: Detect noninteractive shell execution in SecureStories containers
+      condition: >
+        spawned_process
+        and container
+        and k8s.ns.name = securestories
+        and proc.name in (sh, bash, ash, dash)
+        and proc.tty = 0
+      output: >
+        Unexpected shell execution in SecureStories
+        (namespace=%k8s.ns.name pod=%k8s.pod.name
+        container=%container.name process=%proc.name uid=%user.uid)
+      priority: WARNING
+      tags: [securestories, container, mitre_execution, T1059]

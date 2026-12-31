@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: securestories-config
+  namespace: securestories
+data:
+  POSTGRES_DB: "securestories"
+  POSTGRES_USER: "securestories"
+  COOKIE_SECURE: "false"
+  POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"

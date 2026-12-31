@@ -1,0 +1,4 @@
+﻿NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/backend    ClusterIP   10.99.137.159   <none>        5000/TCP   17m
+service/frontend   ClusterIP   10.111.230.17   <none>        80/TCP     16m
+service/postgres   ClusterIP   None            <none>        5432/TCP   19m

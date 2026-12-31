@@ -1,0 +1,7 @@
+﻿NAME                     POD-SELECTOR                             AGE
+allow-dns                <none>                                   27m
+backend-ingress          app=backend                              27m
+database-client-egress   app in (backend,securestories-migrate)   27m
+default-deny-all         <none>                                   27m
+frontend-egress          app=frontend                             27m
+postgres-ingress         app=postgres                             27m

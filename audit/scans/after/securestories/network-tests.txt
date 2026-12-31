@@ -1,0 +1,16 @@
+﻿Frontend to Backend
+{"status":"ok"}
+
+Backend to PostgreSQL
+Connection successful
+
+Frontend to PostgreSQL
+kubectl : command terminated with exit code 1
+At line:12 char:5
++     kubectl --context securestories-hardened exec deployment/frontend ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (command terminated with exit code 1:String) 
+    [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Exit code: 1

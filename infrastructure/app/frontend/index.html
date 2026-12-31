@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SecureStories — Your stories</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="SecureStories home"><span class="brand-mark" aria-hidden="true">✦</span>Secure<span>Stories</span></a>
+      <nav id="main-nav" aria-label="Main navigation" hidden>
+        <a href="#home">Home</a>
+        <a href="#library">Library</a>
+      </nav>
+      <div class="header-actions">
+        <span class="connection" id="status" aria-live="polite"><i></i><span>Connecting</span></span>
+        <span id="current-user" class="user-badge" hidden></span>
+        <button class="button primary" id="new-story" type="button" hidden><span aria-hidden="true">＋</span> Write a story</button>
+        <button class="button ghost" id="logout-btn" type="button" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+  <section id="login-screen" class="login-screen" aria-labelledby="login-heading">
+    <div class="login-card">
+      <div class="login-brand" aria-hidden="true">✦</div>
+      <h1 id="login-heading">Welcome back</h1>
+      <p id="login-subtitle" class="muted">Sign in to access your story collection.</p>
+      <form id="login-form">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" type="text" maxlength="100" autocomplete="username" placeholder="Enter your username" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <div id="confirm-password-field" hidden>
+          <label for="register-confirm">Confirm password</label>
+          <input id="register-confirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Repeat your password">
+        </div>
+        <button id="login-submit" class="button primary login-button" type="submit" disabled>Sign in</button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+      </form>
+      <p class="auth-switch"><span id="auth-prompt">New to SecureStories?</span> <button type="button" id="auth-toggle" class="text-button">Create account</button></p>
+    </div>
+  </section>
+  <main id="home" hidden>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow" id="hero-label">FEATURED STORY</p>
+        <h1 id="hero-title">Every story<br>starts somewhere.</h1>
+        <p id="hero-description">A place for your ideas, adventures and unforgettable moments.</p>
+        <div class="hero-actions">
+          <button class="button primary" id="featured-read" type="button">Read story <span aria-hidden="true">→</span></button>
+          <a class="button ghost" href="#library">Explore library</a>
+        </div>
+      </div>
+    </section>
+    <section class="library" id="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h2 id="library-title">Discover stories</h2><p id="story-count" class="muted" aria-live="polite">Loading stories…</p></div>
+        <div class="filters">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search stories" aria-label="Search stories"></label>
+          <select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option><option>General</option><option>Adventure</option><option>Mystery</option><option>Fantasy</option><option>Science fiction</option><option>Drama</option></select>
+          <select id="sort" aria-label="Sort stories"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select>
+          <button class="button ghost" id="favorites-filter" type="button" aria-pressed="false">♡ Favorites</button>
+        </div>
+      </div>
+      <p id="message" class="notice" role="status" hidden></p>
+      <div id="stories" class="stories-grid" aria-busy="true"></div>
+      <div id="empty" class="empty" hidden><h3 id="empty-title">No stories yet</h3><p id="empty-description"></p><button id="empty-action" class="button primary" type="button">Write a story</button></div>
+    </section>
+  </main>
+  <footer><span>SecureStories</span><span>Docker &amp; Kubernetes Security Lab</span></footer>
+  <dialog id="reader" aria-labelledby="reader-title">
+    <div class="dialog-top"><p class="eyebrow">READING ROOM</p><button class="icon-button" data-close="reader" aria-label="Close story" type="button">×</button></div>
+    <div id="reader-cover" class="reader-cover"></div>
+    <div class="dialog-content"><h2 id="reader-title"></h2><p id="reader-date" class="muted"></p><p id="reader-content" class="story-text"></p></div>
+    <div class="dialog-actions"><button class="button ghost" id="reader-favorite" type="button">♡ Save to favorites</button><button class="button ghost" id="reader-edit" type="button" hidden>Edit story</button><button class="button danger" id="reader-delete" type="button" hidden>Delete</button></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-top"><h2 id="editor-title">Write a story</h2><button class="icon-button" data-close="editor" aria-label="Close editor" type="button">×</button></div>
+    <form id="story-form" class="dialog-content">
+      <label for="title">Title</label><input id="title" name="title" maxlength="200" placeholder="Give your story a title" required>
+      <div class="editor-options">
+        <div><label for="genre">Genre</label><select id="genre" name="genre"><option>General</option><option>Adventure</option><option>Mystery</option><option>Fantasy</option><option>Science fiction</option><option>Drama</option></select></div>
+        <div><label for="cover-select">Cover illustration</label><select id="cover-select" name="cover"><option value="auto">Automatic</option></select></div>
+      </div>
+      <label for="content">Your story</label><textarea id="content" name="content" rows="9" maxlength="50000" placeholder="Once upon a time…" required></textarea>
+      <p id="editor-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button ghost" data-close="editor" type="button">Cancel</button><button class="button primary" id="save-story" type="submit">Publish story</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirm-title">
+    <div class="dialog-top"><h2 id="confirm-title">Delete this story?</h2><button class="icon-button" data-close="confirmation" aria-label="Cancel deletion" type="button">×</button></div>
+    <div class="dialog-content"><p id="delete-description"></p><p class="muted">This action cannot be undone.</p><p id="delete-error" class="form-error" role="alert" hidden></p></div>
+    <div class="dialog-actions"><button class="button ghost" data-close="confirmation" type="button">Cancel</button><button class="button danger" id="confirm-delete" type="button">Delete story</button></div>
+  </dialog>
+</body>
+</html>

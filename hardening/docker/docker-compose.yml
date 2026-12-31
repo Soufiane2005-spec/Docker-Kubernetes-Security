@@ -1,0 +1,79 @@
+name: securestories-hardened
+
+services:
+
+  postgres:
+    image: securestories-postgres:hardened
+    pull_policy: never
+
+    environment:
+      POSTGRES_USER: securestories
+      POSTGRES_DB: securestories
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+
+    volumes:
+      - stories_data:/var/lib/postgresql/data
+      - ../../infrastructure/app/database/init.sql:/docker-entrypoint-initdb.d/01-stories.sql:ro
+      - ../../infrastructure/app/database/02-users.sql:/docker-entrypoint-initdb.d/02-users.sql:ro
+
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    image: securestories-backend:hardened
+    pull_policy: never
+
+    command: ["python", "migrate.py"]
+
+    environment:
+      DATABASE_URL: "postgresql://securestories:${POSTGRES_PASSWORD:?Required}@postgres:5432/securestories"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    healthcheck:
+      disable: true
+
+  backend:
+    image: securestories-backend:hardened
+    pull_policy: never
+
+    environment:
+      DATABASE_URL: "postgresql://securestories:${POSTGRES_PASSWORD:?Required}@postgres:5432/securestories"
+      SECRET_KEY: ${SECRET_KEY:?Required}
+      COOKIE_SECURE: "false"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+  frontend:
+    image: securestories-frontend:hardened
+    pull_policy: never
+
+    ports:
+      - "127.0.0.1:8089:8080"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+volumes:
+  stories_data:
